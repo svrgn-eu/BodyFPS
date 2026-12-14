@@ -1,0 +1,137 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://UI/Themes/Default.tres" id="1_theme"]
+[ext_resource type="Script" path="res://UI/Menus/PauseMenu/ScrPauseMenuController.cs" id="2_script"]
+
+[node name="ScrPauseMenu" type="Control" node_paths=PackedStringArray("_titleLabel", "_resumeButton", "_characterButton", "_sensitivitySlider", "_sensitivityValueLabel", "_invertYCheckButton", "_windowModeButton", "_resetPositionButton", "_quitButton", "_versionFooterLabel")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+_titleLabel = NodePath("CenterContainer/ModalPanel/ContentLayout/TitleLabel")
+_resumeButton = NodePath("CenterContainer/ModalPanel/ContentLayout/ResumeButton")
+_characterButton = NodePath("CenterContainer/ModalPanel/ContentLayout/CharacterButton")
+_sensitivitySlider = NodePath("CenterContainer/ModalPanel/ContentLayout/SensitivityRow/SensitivitySlider")
+_sensitivityValueLabel = NodePath("CenterContainer/ModalPanel/ContentLayout/SensitivityRow/SensitivityValueLabel")
+_invertYCheckButton = NodePath("CenterContainer/ModalPanel/ContentLayout/InvertYCheckButton")
+_windowModeButton = NodePath("CenterContainer/ModalPanel/ContentLayout/WindowModeButton")
+_resetPositionButton = NodePath("CenterContainer/ModalPanel/ContentLayout/ResetPositionButton")
+_quitButton = NodePath("CenterContainer/ModalPanel/ContentLayout/QuitButton")
+_versionFooterLabel = NodePath("CenterContainer/ModalPanel/ContentLayout/VersionFooterLabel")
+
+[node name="BackdropOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.094, 0.102, 0.122, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ModalPanel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_type_variation = &"PauseModalPanel"
+
+[node name="ContentLayout" type="VBoxContainer" parent="CenterContainer/ModalPanel"]
+layout_mode = 2
+theme_type_variation = &"PauseMenuVBox"
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/ModalPanel/ContentLayout"]
+layout_mode = 2
+theme_type_variation = &"PauseTitleLabel"
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="HeaderSeparator" type="HSeparator" parent="CenterContainer/ModalPanel/ContentLayout"]
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="CenterContainer/ModalPanel/ContentLayout"]
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+focus_neighbor_top = NodePath("../QuitButton")
+focus_neighbor_bottom = NodePath("../CharacterButton")
+text = "Resume"
+
+[node name="CharacterButton" type="Button" parent="CenterContainer/ModalPanel/ContentLayout"]
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+focus_neighbor_top = NodePath("../ResumeButton")
+focus_neighbor_bottom = NodePath("../SensitivityRow/SensitivitySlider")
+text = "Character: Female..."
+
+[node name="SensitivityRow" type="HBoxContainer" parent="CenterContainer/ModalPanel/ContentLayout"]
+layout_mode = 2
+
+[node name="SensitivityLabel" type="Label" parent="CenterContainer/ModalPanel/ContentLayout/SensitivityRow"]
+layout_mode = 2
+text = "Sensitivity"
+
+[node name="SensitivitySlider" type="HSlider" parent="CenterContainer/ModalPanel/ContentLayout/SensitivityRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_neighbor_top = NodePath("../../CharacterButton")
+focus_neighbor_bottom = NodePath("../../InvertYCheckButton")
+min_value = 0.2
+max_value = 3.0
+step = 0.05
+value = 1.0
+
+[node name="SensitivityValueLabel" type="Label" parent="CenterContainer/ModalPanel/ContentLayout/SensitivityRow"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+text = "1.00x"
+horizontal_alignment = 2
+
+[node name="InvertYCheckButton" type="CheckButton" parent="CenterContainer/ModalPanel/ContentLayout"]
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+focus_neighbor_top = NodePath("../SensitivityRow/SensitivitySlider")
+focus_neighbor_bottom = NodePath("../WindowModeButton")
+text = "Invert Y-Axis"
+
+[node name="WindowModeButton" type="Button" parent="CenterContainer/ModalPanel/ContentLayout"]
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+focus_neighbor_top = NodePath("../InvertYCheckButton")
+focus_neighbor_bottom = NodePath("../ResetPositionButton")
+text = "Display: Windowed (1280x720)"
+
+[node name="ResetPositionButton" type="Button" parent="CenterContainer/ModalPanel/ContentLayout"]
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+focus_neighbor_top = NodePath("../WindowModeButton")
+focus_neighbor_bottom = NodePath("../QuitButton")
+text = "Reset Position"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/ModalPanel/ContentLayout"]
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+focus_neighbor_top = NodePath("../ResetPositionButton")
+focus_neighbor_bottom = NodePath("../ResumeButton")
+text = "Quit"
+
+[node name="FooterSeparator" type="HSeparator" parent="CenterContainer/ModalPanel/ContentLayout"]
+layout_mode = 2
+
+[node name="VersionFooterLabel" type="Label" parent="CenterContainer/ModalPanel/ContentLayout"]
+layout_mode = 2
+theme_type_variation = &"PauseFooterLabel"
+text = "BodyFPS v1.0.0+1000 • Godot 4.7.2 (.NET 10)"
+horizontal_alignment = 1

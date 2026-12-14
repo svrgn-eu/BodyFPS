@@ -1,0 +1,238 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://UI/Themes/Default.tres" id="1_theme"]
+[ext_resource type="Script" path="res://UI/Menus/CharacterSelect/ScrCharacterSelectController.cs" id="2_script"]
+
+[sub_resource type="Environment" id="Environment_Preview"]
+ambient_light_source = 2
+ambient_light_color = Color(0.85, 0.87, 0.9, 1)
+ambient_light_energy = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_Pedestal"]
+albedo_color = Color(0.24, 0.27, 0.31, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_Pedestal"]
+material = SubResource("StandardMaterial3D_Pedestal")
+top_radius = 0.48
+bottom_radius = 0.52
+height = 0.04
+
+[node name="ScrCharacterSelect" type="Control" node_paths=PackedStringArray("_rosterCounterLabel", "_prevButton", "_pageLabel", "_nextButton", "_rosterList", "_previewViewportContainer", "_previewViewport", "_turntablePivot", "_previewCamera", "_rotateLeftButton", "_resetYawButton", "_rotateRightButton", "_characterNameLabel", "_characterSpecsLabel", "_clearanceStatusLabel", "_backButton", "_applyButton")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+_rosterCounterLabel = NodePath("CenterContainer/SelectModalPanel/RootVBox/HeaderRow/RosterCounterLabel")
+_prevButton = NodePath("CenterContainer/SelectModalPanel/RootVBox/BodyColumns/LeftRosterColumn/PagerRow/PrevButton")
+_pageLabel = NodePath("CenterContainer/SelectModalPanel/RootVBox/BodyColumns/LeftRosterColumn/PagerRow/PageLabel")
+_nextButton = NodePath("CenterContainer/SelectModalPanel/RootVBox/BodyColumns/LeftRosterColumn/PagerRow/NextButton")
+_rosterList = NodePath("CenterContainer/SelectModalPanel/RootVBox/BodyColumns/LeftRosterColumn/RosterScroll/RosterList")
+_previewViewportContainer = NodePath("CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/PreviewStagePanel/PreviewViewportContainer")
+_previewViewport = NodePath("CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/PreviewStagePanel/PreviewViewportContainer/PreviewViewport")
+_turntablePivot = NodePath("CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/PreviewStagePanel/PreviewViewportContainer/PreviewViewport/PreviewStage3D/TurntablePivot")
+_previewCamera = NodePath("CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/PreviewStagePanel/PreviewViewportContainer/PreviewViewport/PreviewStage3D/PreviewCamera3D")
+_rotateLeftButton = NodePath("CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/TurntableControlsRow/RotateLeftButton")
+_resetYawButton = NodePath("CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/TurntableControlsRow/ResetYawButton")
+_rotateRightButton = NodePath("CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/TurntableControlsRow/RotateRightButton")
+_characterNameLabel = NodePath("CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/CharacterNameLabel")
+_characterSpecsLabel = NodePath("CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/CharacterSpecsLabel")
+_clearanceStatusLabel = NodePath("CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/ClearanceStatusLabel")
+_backButton = NodePath("CenterContainer/SelectModalPanel/RootVBox/FooterButtonsRow/BackButton")
+_applyButton = NodePath("CenterContainer/SelectModalPanel/RootVBox/FooterButtonsRow/ApplyButton")
+
+[node name="BackdropOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.094, 0.102, 0.122, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SelectModalPanel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(760, 480)
+layout_mode = 2
+theme_type_variation = &"CharacterSelectModalPanel"
+
+[node name="RootVBox" type="VBoxContainer" parent="CenterContainer/SelectModalPanel"]
+layout_mode = 2
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterContainer/SelectModalPanel/RootVBox"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/SelectModalPanel/RootVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PauseTitleLabel"
+text = "SELECT CHARACTER"
+
+[node name="RosterCounterLabel" type="Label" parent="CenterContainer/SelectModalPanel/RootVBox/HeaderRow"]
+layout_mode = 2
+theme_type_variation = &"CharacterMetaDetailLabel"
+text = "1 / 2"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TopSeparator" type="HSeparator" parent="CenterContainer/SelectModalPanel/RootVBox"]
+layout_mode = 2
+
+[node name="BodyColumns" type="HBoxContainer" parent="CenterContainer/SelectModalPanel/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LeftRosterColumn" type="VBoxContainer" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+
+[node name="PagerRow" type="HBoxContainer" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/LeftRosterColumn"]
+layout_mode = 2
+
+[node name="PrevButton" type="Button" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/LeftRosterColumn/PagerRow"]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+text = "<"
+
+[node name="PageLabel" type="Label" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/LeftRosterColumn/PagerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CharacterMetaDetailLabel"
+text = "1 / 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextButton" type="Button" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/LeftRosterColumn/PagerRow"]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+text = ">"
+
+[node name="RosterScroll" type="ScrollContainer" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/LeftRosterColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="RosterList" type="VBoxContainer" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/LeftRosterColumn/RosterScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RightPreviewColumn" type="VBoxContainer" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PreviewStagePanel" type="PanelContainer" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"CharacterPreviewStagePanel"
+
+[node name="PreviewViewportContainer" type="SubViewportContainer" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/PreviewStagePanel"]
+custom_minimum_size = Vector2(300, 340)
+layout_mode = 2
+mouse_filter = 0
+stretch = true
+
+[node name="PreviewViewport" type="SubViewport" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/PreviewStagePanel/PreviewViewportContainer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+gui_disable_input = true
+size = Vector2i(300, 340)
+render_target_update_mode = 2
+
+[node name="PreviewStage3D" type="Node3D" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/PreviewStagePanel/PreviewViewportContainer/PreviewViewport"]
+
+[node name="PreviewEnvironment" type="WorldEnvironment" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/PreviewStagePanel/PreviewViewportContainer/PreviewViewport/PreviewStage3D"]
+environment = SubResource("Environment_Preview")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/PreviewStagePanel/PreviewViewportContainer/PreviewViewport/PreviewStage3D"]
+rotation = Vector3(-0.610865, 0.663225, 0)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="FillLight" type="DirectionalLight3D" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/PreviewStagePanel/PreviewViewportContainer/PreviewViewport/PreviewStage3D"]
+rotation = Vector3(-0.261799, -0.872665, 0)
+light_energy = 0.45
+
+[node name="RimLight" type="DirectionalLight3D" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/PreviewStagePanel/PreviewViewportContainer/PreviewViewport/PreviewStage3D"]
+rotation = Vector3(0.349066, 2.70526, 0)
+light_energy = 0.9
+
+[node name="PedestalMesh" type="MeshInstance3D" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/PreviewStagePanel/PreviewViewportContainer/PreviewViewport/PreviewStage3D"]
+position = Vector3(0, -0.02, 0)
+mesh = SubResource("CylinderMesh_Pedestal")
+
+[node name="TurntablePivot" type="Node3D" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/PreviewStagePanel/PreviewViewportContainer/PreviewViewport/PreviewStage3D"]
+rotation = Vector3(0, 0.383972, 0)
+
+[node name="PreviewCamera3D" type="Camera3D" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/PreviewStagePanel/PreviewViewportContainer/PreviewViewport/PreviewStage3D"]
+position = Vector3(0, 0.98, 4.1)
+current = true
+fov = 32.0
+near = 0.05
+far = 10.0
+
+[node name="TurntableControlsRow" type="HBoxContainer" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn"]
+layout_mode = 2
+alignment = 1
+
+[node name="RotateLeftButton" type="Button" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/TurntableControlsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "◄ Rotate"
+
+[node name="ResetYawButton" type="Button" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/TurntableControlsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Reset View"
+
+[node name="RotateRightButton" type="Button" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn/TurntableControlsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Rotate ►"
+
+[node name="CharacterNameLabel" type="Label" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn"]
+layout_mode = 2
+theme_type_variation = &"CharacterMetaTitleLabel"
+text = "Female"
+
+[node name="CharacterSpecsLabel" type="Label" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn"]
+layout_mode = 2
+theme_type_variation = &"CharacterMetaDetailLabel"
+text = "1.70 m Crown • 1.57 m Eye • 4864 quads"
+
+[node name="ClearanceStatusLabel" type="Label" parent="CenterContainer/SelectModalPanel/RootVBox/BodyColumns/RightPreviewColumn"]
+layout_mode = 2
+theme_type_variation = &"CharacterStatusWarningLabel"
+text = "Clearance: OK (>= 1.72 m)"
+
+[node name="BottomSeparator" type="HSeparator" parent="CenterContainer/SelectModalPanel/RootVBox"]
+layout_mode = 2
+
+[node name="FooterButtonsRow" type="HBoxContainer" parent="CenterContainer/SelectModalPanel/RootVBox"]
+layout_mode = 2
+alignment = 2
+
+[node name="BackButton" type="Button" parent="CenterContainer/SelectModalPanel/RootVBox/FooterButtonsRow"]
+custom_minimum_size = Vector2(140, 42)
+layout_mode = 2
+text = "Back"
+
+[node name="ApplyButton" type="Button" parent="CenterContainer/SelectModalPanel/RootVBox/FooterButtonsRow"]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+text = "Apply Character"

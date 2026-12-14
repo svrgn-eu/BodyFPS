@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Entities/Player/EntPlayerController.cs" id="1_controller"]
+[ext_resource type="PackedScene" path="res://assets/models/MdlFemaleBase.glb" id="2_female_model"]
+[ext_resource type="PackedScene" path="res://assets/models/MdlMaleBase.glb" id="3_male_model"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_Player"]
+resource_local_to_scene = true
+radius = 0.3
+height = 1.7
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_CeilingCheck"]
+radius = 0.28
+
+[node name="EntPlayer" type="CharacterBody3D"]
+floor_snap_length = 0.1
+script = ExtResource("1_controller")
+FemaleModelScene = ExtResource("2_female_model")
+MaleModelScene = ExtResource("3_male_model")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_Player")
+
+[node name="CeilingCheck" type="ShapeCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+enabled = false
+shape = SubResource("SphereShape3D_CeilingCheck")
+target_position = Vector3(0, 0.94, 0)
+
+[node name="MdlFemaleBase" parent="." instance=ExtResource("2_female_model")]
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.57, -0.1)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+current = true
+fov = 80.0
+near = 0.04
+far = 200.0

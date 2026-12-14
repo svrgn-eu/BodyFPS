@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://UI/Themes/Default.tres" id="1_theme"]
+[ext_resource type="Script" path="res://UI/ShowcaseOverlay/UiShowcaseOverlay.cs" id="2_script"]
+
+[node name="UiShowcaseOverlay" type="Control" node_paths=PackedStringArray("_helpCardPanel", "_helpTitleLabel", "_helpBodyLabel", "_hintPillPanel", "_hintPillLabel", "_telemetryCardPanel", "_telemetryTitleLabel", "_telemetryBodyLabel")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+_helpCardPanel = NodePath("TopLeftMargin/TopLeftStack/HelpCardPanel")
+_helpTitleLabel = NodePath("TopLeftMargin/TopLeftStack/HelpCardPanel/HelpVBox/HelpTitleLabel")
+_helpBodyLabel = NodePath("TopLeftMargin/TopLeftStack/HelpCardPanel/HelpVBox/HelpBodyLabel")
+_hintPillPanel = NodePath("TopLeftMargin/TopLeftStack/HintPillPanel")
+_hintPillLabel = NodePath("TopLeftMargin/TopLeftStack/HintPillPanel/HintPillLabel")
+_telemetryCardPanel = NodePath("TopRightMargin/TelemetryCardPanel")
+_telemetryTitleLabel = NodePath("TopRightMargin/TelemetryCardPanel/TelemetryVBox/TelemetryTitleLabel")
+_telemetryBodyLabel = NodePath("TopRightMargin/TelemetryCardPanel/TelemetryVBox/TelemetryBodyLabel")
+
+[node name="TopLeftMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 280.0
+mouse_filter = 2
+
+[node name="TopLeftStack" type="VBoxContainer" parent="TopLeftMargin"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HelpCardPanel" type="PanelContainer" parent="TopLeftMargin/TopLeftStack"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ShowcaseOverlayPanel"
+
+[node name="HelpVBox" type="VBoxContainer" parent="TopLeftMargin/TopLeftStack/HelpCardPanel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HelpTitleLabel" type="Label" parent="TopLeftMargin/TopLeftStack/HelpCardPanel/HelpVBox"]
+layout_mode = 2
+theme_type_variation = &"ShowcaseHeaderLabel"
+text = "BODYFPS — FULL-BODY FPV SHOWCASE"
+
+[node name="HelpSeparator" type="HSeparator" parent="TopLeftMargin/TopLeftStack/HelpCardPanel/HelpVBox"]
+layout_mode = 2
+
+[node name="HelpBodyLabel" type="Label" parent="TopLeftMargin/TopLeftStack/HelpCardPanel/HelpVBox"]
+layout_mode = 2
+theme_type_variation = &"ShowcaseBodyLabel"
+text = "Pitch down to -85° to inspect your full 51-bone body."
+
+[node name="HintPillPanel" type="PanelContainer" parent="TopLeftMargin/TopLeftStack"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ShowcaseHintPillPanel"
+
+[node name="HintPillLabel" type="Label" parent="TopLeftMargin/TopLeftStack/HintPillPanel"]
+layout_mode = 2
+theme_type_variation = &"ShowcaseMutedLabel"
+text = "BodyFPS v1.0.0+1000 — Press F1 for Controls • F3 for Telemetry"
+
+[node name="TopRightMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -460.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 280.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="TelemetryCardPanel" type="PanelContainer" parent="TopRightMargin"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"ShowcaseOverlayPanel"
+
+[node name="TelemetryVBox" type="VBoxContainer" parent="TopRightMargin/TelemetryCardPanel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TelemetryTitleLabel" type="Label" parent="TopRightMargin/TelemetryCardPanel/TelemetryVBox"]
+layout_mode = 2
+theme_type_variation = &"ShowcaseHeaderLabel"
+text = "TECHNICAL PROOF TELEMETRY"
+
+[node name="TelemetrySeparator" type="HSeparator" parent="TopRightMargin/TelemetryCardPanel/TelemetryVBox"]
+layout_mode = 2
+
+[node name="TelemetryBodyLabel" type="Label" parent="TopRightMargin/TelemetryCardPanel/TelemetryVBox"]
+layout_mode = 2
+theme_type_variation = &"ShowcaseBodyLabel"
+text = "Rig      : Female (1.70 m | 4864 quads)"

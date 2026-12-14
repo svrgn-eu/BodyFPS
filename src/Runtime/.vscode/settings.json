@@ -1,0 +1,10 @@
+{
+    "godotTools.editorPath.godot4": "D:\\Dev\\Godot\\.editor_config\\BodyFPS\\Godot_v4.7.2-stable_mono_win64.exe",
+    "editor.tabSize": 4,
+    "editor.insertSpaces": false,
+    "files.eol": "\n",
+    "files.exclude": {
+        "**/*.gd.uid": true,
+        "**/*.cs.uid": true
+    }
+}

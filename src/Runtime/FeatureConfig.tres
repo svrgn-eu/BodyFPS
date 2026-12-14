@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FeatureConfig" format=3]
+
+[ext_resource type="Script" path="res://Core/Services/Implementations/FeatureConfig.cs" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+CombatPause = true
+EnableJumping = true
+EnableCrouching = true
+EnableSprinting = true
+ChromaticAberration = true
+GlitchEffect = false
+EnableDebugTools = true
+AllowDebugToolsInRelease = false
+EnableMusic = true
+ShowCrosshair = true
+EnableCharacterSelection = true
+EnableShowcaseOverlay = true

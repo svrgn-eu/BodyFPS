@@ -1,0 +1,56 @@
+* text=auto
+
+# Windows batch, PowerShell & Visual Studio solutions -> CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.sln text eol=crlf
+
+# Source code, Godot text assets, config, shell scripts & docs -> LF
+*.cs text eol=lf
+*.csproj text eol=lf
+*.gd text eol=lf
+*.gdshader text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.godot text eol=lf
+*.cfg text eol=lf
+*.import text eol=lf
+*.uid text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.config text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.sh text eol=lf
+*.svg text eol=lf
+*.gltf text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+.fgvm-version text eol=lf
+.ai-domains text eol=lf
+.ai-skills text eol=lf
+Dockerfile text eol=lf
+
+# Binary assets & immutable provenance archive (preserve exact byte-for-byte SHA-256)
+img/** binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.fbx binary
+*.glb binary
+*.blend binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.dll binary
+*.exe binary
+*.pdb binary
+*.pck binary
+*.zip binary

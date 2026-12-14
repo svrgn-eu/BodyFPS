@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Configurations>Debug;Release;ExportDebug;ExportRelease</Configurations>
+    <Version>1.0.0</Version>
+    <RollForward>LatestMajor</RollForward>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="log4net" Version="3.4.0" />
+    <PackageReference Include="MSTest" Version="4.0.2" />
+    <PackageReference Include="Moq" Version="4.20.72" />
+    <PackageReference Include="JunitXml.TestLogger" Version="6.1.0" />
+    <PackageReference Include="coverlet.collector" Version="6.0.4">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Runtime\Scripts\Core\LookAngles.cs" Link="Shared\LookAngles.cs" />
+    <Compile Include="..\Runtime\Scripts\Core\HorizontalVelocity.cs" Link="Shared\HorizontalVelocity.cs" />
+    <Compile Include="..\Runtime\Scripts\Core\CharacterModelVariant.cs" Link="Shared\CharacterModelVariant.cs" />
+    <Compile Include="..\Runtime\Scripts\Core\CharacterRigProfile.cs" Link="Shared\CharacterRigProfile.cs" />
+    <Compile Include="..\Runtime\Scripts\Core\CharacterCatalog.cs" Link="Shared\CharacterCatalog.cs" />
+    <Compile Include="..\Runtime\Scripts\Core\CrosshairBounds.cs" Link="Shared\CrosshairBounds.cs" />
+    <Compile Include="..\Runtime\Scripts\Core\CrosshairLayout.cs" Link="Shared\CrosshairLayout.cs" />
+    <Compile Include="..\Runtime\Scripts\Core\FirstPersonKinematics.cs" Link="Shared\FirstPersonKinematics.cs" />
+    <Compile Include="..\Runtime\Scripts\Core\CharacterSelectionState.cs" Link="Shared\CharacterSelectionState.cs" />
+    <Compile Include="..\Runtime\Scripts\Core\PauseMenuState.cs" Link="Shared\PauseMenuState.cs" />
+    <Compile Include="..\Runtime\Scripts\Core\PlayerSettingsModel.cs" Link="Shared\PlayerSettingsModel.cs" />
+    <Compile Include="..\Runtime\Scripts\Core\ShowcaseOverlayState.cs" Link="Shared\ShowcaseOverlayState.cs" />
+    <Compile Include="..\Runtime\Core\Services\Contracts\ILogService.cs" Link="Shared\ILogService.cs" />
+    <Compile Include="..\Runtime\Core\Services\Contracts\IFeatureService.cs" Link="Shared\IFeatureService.cs" />
+    <Compile Include="..\Runtime\Core\Services\Contracts\IGameVersionService.cs" Link="Shared\IGameVersionService.cs" />
+    <Compile Include="..\Runtime\Core\Services\Contracts\IPauseService.cs" Link="Shared\IPauseService.cs" />
+    <Compile Include="..\Runtime\Core\Services\Contracts\ICharacterSelectionService.cs" Link="Shared\ICharacterSelectionService.cs" />
+    <Compile Include="..\Runtime\Core\Services\Contracts\ISettingsService.cs" Link="Shared\ISettingsService.cs" />
+    <Compile Include="..\Runtime\Core\Services\Implementations\GodotEngineHelper.cs" Link="Shared\GodotEngineHelper.cs" />
+    <Compile Include="..\Runtime\Core\Services\Implementations\GodotAppender.cs" Link="Shared\GodotAppender.cs" />
+    <Compile Include="..\Runtime\Core\Services\Implementations\Log4NetLogService.cs" Link="Shared\Log4NetLogService.cs" />
+    <Compile Include="..\Runtime\Core\Services\Implementations\GameVersionService.cs" Link="Shared\GameVersionService.cs" />
+    <Compile Include="..\Runtime\Core\Services\Implementations\FeatureService.cs" Link="Shared\FeatureService.cs" />
+    <Compile Include="..\Runtime\Core\Services\Implementations\PauseService.cs" Link="Shared\PauseService.cs" />
+    <Compile Include="..\Runtime\Core\Services\Implementations\CharacterSelectionService.cs" Link="Shared\CharacterSelectionService.cs" />
+    <Compile Include="..\Runtime\Core\Services\Implementations\SettingsService.cs" Link="Shared\SettingsService.cs" />
+  </ItemGroup>
+
+</Project>

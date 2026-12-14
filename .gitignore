@@ -1,0 +1,82 @@
+# ============================================================================
+# SVRGN / efilnukefesin Standard Repository-Root .gitignore (<repo>/.gitignore)
+# Companion to workload-specific <repo>/src/.gitignore in Two-Tier Repositories
+# ============================================================================
+
+# Root packaged build & export drops (preserve empty directory placeholder)
+/[Bb]in/*
+!/[Bb]in/.gitkeep
+/[Bb]uild/
+/[Bb]uilds/
+/publish/
+/[Tt]est[Rr]esult*/
+/*.msi
+/*.cab
+/*.nupkg
+/_artifact_stage/
+
+# Transient AI multi-agent workspaces & scratch logs
+# (Keep .agents/workflows/, .agents/skills/, AGENTS.md, .ai-domains, .ai-skills, and 00 Copy_AI_Knowledge.bat tracked!)
+.agents/teamwork/
+!.agents/workflows/
+!.agents/workflows/**
+!.agents/skills/
+!.agents/skills/**
+
+# Root-level IDE & Editor state (when opening <repo>/ directly in VS / VS Code / Rider)
+.vs/
+.idea/
+*.sln.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+.history/
+
+# Temporary, backup, crash & lock files
+*.tmp
+*.TMP
+*.bak
+*.swp
+*.swo
+*~
+~$*
+*.log
+*.log.[0-9]*
+
+# Blender backup & autosave temporary files (keep primary *.blend tracked!)
+*.blend1
+*.blend2
+*.blend[0-9]*
+*.blend@
+!*.blend
+
+# Python bytecode caches & local virtual environments (helpers/)
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local secrets & environment overrides
+.env
+.env.*
+!.env.example
+secrets.yaml
+export_credentials.cfg
+
+# Operating System metadata
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/

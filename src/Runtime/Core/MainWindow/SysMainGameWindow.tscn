@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bx1brq417jduk"]
+
+[ext_resource type="Script" uid="uid://bahk0c0bqh7l" path="res://Core/MainWindow/SysMainGameWindow.cs" id="1_main"]
+[ext_resource type="PackedScene" path="res://Levels/Lvl01Showcase/Lvl01Showcase.tscn" id="2_showcase"]
+[ext_resource type="PackedScene" path="res://UI/Crosshair/UiCrosshair.tscn" id="3_crosshair"]
+[ext_resource type="PackedScene" path="res://UI/ShowcaseOverlay/UiShowcaseOverlay.tscn" id="4_showcase_overlay"]
+[ext_resource type="PackedScene" path="res://UI/Menus/PauseMenu/ScrPauseMenu.tscn" id="5_pause_menu"]
+[ext_resource type="PackedScene" path="res://UI/Menus/CharacterSelect/ScrCharacterSelect.tscn" id="6_character_select"]
+
+[node name="SysMainGameWindow" type="Node3D" unique_id=1285017615 node_paths=PackedStringArray("_uiShowcaseOverlay", "_scrPauseMenu", "_scrCharacterSelect")]
+process_mode = 3
+script = ExtResource("1_main")
+_uiShowcaseOverlay = NodePath("UILayer/UiShowcaseOverlay")
+_scrPauseMenu = NodePath("UILayer/ScrPauseMenu")
+_scrCharacterSelect = NodePath("UILayer/ScrCharacterSelect")
+
+[node name="Lvl01Showcase" parent="." unique_id=211474745 instance=ExtResource("2_showcase")]
+process_mode = 1
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1324070417]
+process_mode = 3
+layer = 10
+
+[node name="UiCrosshair" parent="UILayer" unique_id=769361353 instance=ExtResource("3_crosshair")]
+process_mode = 3
+
+[node name="UiShowcaseOverlay" parent="UILayer" unique_id=1842901124 instance=ExtResource("4_showcase_overlay")]
+process_mode = 3
+
+[node name="ScrPauseMenu" parent="UILayer" unique_id=1227304845 instance=ExtResource("5_pause_menu")]
+visible = false
+
+[node name="ScrCharacterSelect" parent="UILayer" unique_id=1954102311 instance=ExtResource("6_character_select")]
+visible = false

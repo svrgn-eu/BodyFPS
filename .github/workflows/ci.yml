@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify public repository hygiene
+        shell: bash
+        run: python helpers/release/verify_public_hygiene.py --strict-release
+
+      - name: Run R1 concept and R3 runtime static audits
+        shell: bash
+        run: |
+          python -c "from pathlib import Path; from helpers.e2e.models import ProbeContext; from helpers.e2e.checks.check_r1_concept import inspect_concept_docs; from helpers.e2e.checks.check_r3_godot import audit_runtime_structure; ctx=ProbeContext(Path('bin/e2e_check')); r1=inspect_concept_docs(ctx); r3=audit_runtime_structure(ctx); print(r1); print(r3); assert not r1['broken_refs'] and not r1['contradictions'] and not r1['unsupported_claims'] and not r1['layout_violations'] and not r1['teamwork_in_repo'] and not r3['texture_files'] and not r3['texture_refs'] and not r3['runtime_cs_leaks'] and not r3['missing_godot_inputs']"
+
+      - name: Build solution (Debug, warnings as errors)
+        shell: bash
+        run: dotnet build src/Runtime.sln -c Debug -warnaserror --nologo
+
+      - name: Run headless MSTest suite (Release)
+        shell: bash
+        run: dotnet test src/Runtime.sln -c Release --verbosity normal --logger trx --results-directory ./TestResults
+
+      - name: Run Tier-2 public CI static verification
+        shell: bash
+        run: python -m helpers.e2e.run_e2e --mode full --tier 2 --public-ci --skip-renders --out-dir bin/e2e_public_ci
+
+      - name: Upload test and audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-reports-${{ matrix.os }}
+          path: |
+            TestResults/*.trx
+            bin/e2e_public_ci/e2e_report.*
+          retention-days: 14

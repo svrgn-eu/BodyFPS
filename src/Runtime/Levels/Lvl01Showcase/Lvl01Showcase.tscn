@@ -1,0 +1,247 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Entities/Player/EntPlayer.tscn" id="1_player"]
+
+[sub_resource type="Environment" id="Environment_Showcase"]
+background_mode = 1
+background_color = Color(0.76, 0.8, 0.85, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.85, 0.87, 0.9, 1)
+ambient_light_energy = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_Floor"]
+albedo_color = Color(0.62, 0.64, 0.67, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_Wall"]
+albedo_color = Color(0.78, 0.79, 0.81, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_BlockSlate"]
+albedo_color = Color(0.45, 0.48, 0.53, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_BlockSandstone"]
+albedo_color = Color(0.68, 0.63, 0.56, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_BlockCharcoal"]
+albedo_color = Color(0.34, 0.36, 0.4, 1)
+roughness = 0.85
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_Floor"]
+size = Vector3(20, 0.2, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_Floor"]
+material = SubResource("StandardMaterial3D_Floor")
+size = Vector3(20, 0.2, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_WallNS"]
+size = Vector3(21, 4, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallNS"]
+material = SubResource("StandardMaterial3D_Wall")
+size = Vector3(21, 4, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_WallEW"]
+size = Vector3(0.5, 4, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_WallEW"]
+material = SubResource("StandardMaterial3D_Wall")
+size = Vector3(0.5, 4, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_BlockLowStep"]
+size = Vector3(1.8, 0.5, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_BlockLowStep"]
+material = SubResource("StandardMaterial3D_BlockSlate")
+size = Vector3(1.8, 0.5, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_BlockWaistCube"]
+size = Vector3(1.4, 1.45, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_BlockWaistCube"]
+material = SubResource("StandardMaterial3D_BlockSandstone")
+size = Vector3(1.4, 1.45, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_BlockChestPlatform"]
+size = Vector3(2.2, 1.4, 1.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_BlockChestPlatform"]
+material = SubResource("StandardMaterial3D_BlockCharcoal")
+size = Vector3(2.2, 1.4, 1.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_BlockTallPillarLeft"]
+size = Vector3(1.2, 2.8, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_BlockTallPillarLeft"]
+material = SubResource("StandardMaterial3D_BlockSandstone")
+size = Vector3(1.2, 2.8, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_BlockTallPillarRight"]
+size = Vector3(1.5, 2.2, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_BlockTallPillarRight"]
+material = SubResource("StandardMaterial3D_BlockSlate")
+size = Vector3(1.5, 2.2, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_BlockRearAnchor"]
+size = Vector3(2, 1.6, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_BlockRearAnchor"]
+material = SubResource("StandardMaterial3D_BlockCharcoal")
+size = Vector3(2, 1.6, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_BlockCrouchPost"]
+size = Vector3(0.4, 1.6, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_BlockCrouchPost"]
+material = SubResource("StandardMaterial3D_BlockSandstone")
+size = Vector3(0.4, 1.6, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_BlockCrouchLintel"]
+size = Vector3(1.6, 0.3, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_BlockCrouchLintel"]
+material = SubResource("StandardMaterial3D_BlockSlate")
+size = Vector3(1.6, 0.3, 1.2)
+
+[node name="Lvl01Showcase" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_Showcase")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+position = Vector3(0, 6, 0)
+rotation = Vector3(-0.872665, -0.610865, 0)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_Floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("BoxMesh_Floor")
+
+[node name="WallNorth" type="StaticBody3D" parent="."]
+position = Vector3(0, 2, -10.25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallNorth"]
+shape = SubResource("BoxShape3D_WallNS")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallNorth"]
+mesh = SubResource("BoxMesh_WallNS")
+
+[node name="WallSouth" type="StaticBody3D" parent="."]
+position = Vector3(0, 2, 10.25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallSouth"]
+shape = SubResource("BoxShape3D_WallNS")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallSouth"]
+mesh = SubResource("BoxMesh_WallNS")
+
+[node name="WallWest" type="StaticBody3D" parent="."]
+position = Vector3(-10.25, 2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallWest"]
+shape = SubResource("BoxShape3D_WallEW")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallWest"]
+mesh = SubResource("BoxMesh_WallEW")
+
+[node name="WallEast" type="StaticBody3D" parent="."]
+position = Vector3(10.25, 2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallEast"]
+shape = SubResource("BoxShape3D_WallEW")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallEast"]
+mesh = SubResource("BoxMesh_WallEW")
+
+[node name="BlockLowStep" type="StaticBody3D" parent="."]
+position = Vector3(-2.6, 0.25, -0.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlockLowStep"]
+shape = SubResource("BoxShape3D_BlockLowStep")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BlockLowStep"]
+mesh = SubResource("BoxMesh_BlockLowStep")
+
+[node name="BlockWaistCube" type="StaticBody3D" parent="."]
+position = Vector3(2.2, 0.725, 0.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlockWaistCube"]
+shape = SubResource("BoxShape3D_BlockWaistCube")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BlockWaistCube"]
+mesh = SubResource("BoxMesh_BlockWaistCube")
+
+[node name="BlockChestPlatform" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.7, -2.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlockChestPlatform"]
+shape = SubResource("BoxShape3D_BlockChestPlatform")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BlockChestPlatform"]
+mesh = SubResource("BoxMesh_BlockChestPlatform")
+
+[node name="BlockTallPillarLeft" type="StaticBody3D" parent="."]
+position = Vector3(-4.5, 1.4, -3.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlockTallPillarLeft"]
+shape = SubResource("BoxShape3D_BlockTallPillarLeft")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BlockTallPillarLeft"]
+mesh = SubResource("BoxMesh_BlockTallPillarLeft")
+
+[node name="BlockTallPillarRight" type="StaticBody3D" parent="."]
+position = Vector3(4.5, 1.1, -4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlockTallPillarRight"]
+shape = SubResource("BoxShape3D_BlockTallPillarRight")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BlockTallPillarRight"]
+mesh = SubResource("BoxMesh_BlockTallPillarRight")
+
+[node name="BlockRearAnchor" type="StaticBody3D" parent="."]
+position = Vector3(-3, 0.8, 5.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlockRearAnchor"]
+shape = SubResource("BoxShape3D_BlockRearAnchor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BlockRearAnchor"]
+mesh = SubResource("BoxMesh_BlockRearAnchor")
+
+[node name="BlockCrouchPostLeft" type="StaticBody3D" parent="."]
+position = Vector3(3.8, 0.8, 5.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlockCrouchPostLeft"]
+shape = SubResource("BoxShape3D_BlockCrouchPost")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BlockCrouchPostLeft"]
+mesh = SubResource("BoxMesh_BlockCrouchPost")
+
+[node name="BlockCrouchPostRight" type="StaticBody3D" parent="."]
+position = Vector3(5.8, 0.8, 5.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlockCrouchPostRight"]
+shape = SubResource("BoxShape3D_BlockCrouchPost")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BlockCrouchPostRight"]
+mesh = SubResource("BoxMesh_BlockCrouchPost")
+
+[node name="BlockCrouchLintel" type="StaticBody3D" parent="."]
+position = Vector3(4.8, 1.45, 5.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlockCrouchLintel"]
+shape = SubResource("BoxShape3D_BlockCrouchLintel")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BlockCrouchLintel"]
+mesh = SubResource("BoxMesh_BlockCrouchLintel")
+
+[node name="EntPlayer" parent="." instance=ExtResource("1_player")]
+position = Vector3(0, 0, 3.5)

@@ -1,0 +1,141 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "release-${{ github.ref_name }}"
+  cancel-in-progress: false
+
+jobs:
+  package-and-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify public hygiene and run MSTest suite
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python helpers/release/verify_public_hygiene.py --strict-release
+          if ($LASTEXITCODE -ne 0) { throw "verify_public_hygiene.py failed with exit code $LASTEXITCODE" }
+          dotnet test src/Runtime.sln -c Release --verbosity normal
+          if ($LASTEXITCODE -ne 0) { throw "dotnet test failed with exit code $LASTEXITCODE" }
+
+      - name: Resolve release version and engine metadata
+        id: meta
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $fgvmVer = (Get-Content -LiteralPath "src/.fgvm-version" -Raw).Trim()
+          if ([string]::IsNullOrWhiteSpace($fgvmVer)) {
+            throw "src/.fgvm-version is empty!"
+          }
+          $godotTag = $fgvmVer -replace '-mono$', ''
+          $templateSubdir = $fgvmVer.Replace('-', '.')
+
+          $projText = Get-Content -LiteralPath "src/Runtime/project.godot" -Raw
+          $verMatch = [regex]::Match($projText, 'config/version\s*=\s*"([^"]+)"')
+          if (-not $verMatch.Success) {
+            throw "Missing config/version in src/Runtime/project.godot"
+          }
+          $projectSemver = $verMatch.Groups[1].Value.Trim()
+          $releaseTag = if ($env:GITHUB_REF -like "refs/tags/v*") {
+            $env:GITHUB_REF.Substring("refs/tags/".Length)
+          } else {
+            "v$projectSemver"
+          }
+
+          "fgvm_version=$fgvmVer" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "godot_tag=$godotTag" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "template_subdir=$templateSubdir" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "project_semver=$projectSemver" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "tag_name=$releaseTag" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          Write-Host "Resolved release tag $releaseTag (project version $projectSemver, Godot $fgvmVer)"
+
+      - name: Provision Godot Mono (win64) and export templates
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $godotTag = "${{ steps.meta.outputs.godot_tag }}"
+          $templateSubdir = "${{ steps.meta.outputs.template_subdir }}"
+          $templateDir = Join-Path $env:APPDATA "Godot\export_templates\$templateSubdir"
+          $godotDir = Join-Path $env:RUNNER_TEMP "godot_bin"
+          $tmpExtract = Join-Path $env:RUNNER_TEMP "godot_templates_extract"
+          New-Item -ItemType Directory -Force -Path $templateDir, $godotDir, $tmpExtract | Out-Null
+
+          $editorZip = Join-Path $env:RUNNER_TEMP "godot_mono_win64.zip"
+          $editorUrl = "https://github.com/godotengine/godot/releases/download/$godotTag/Godot_v${godotTag}_mono_win64.zip"
+          Write-Host "Downloading Godot Mono Win64 editor from $editorUrl"
+          & curl.exe -fsSL --retry 3 -o "$editorZip" "$editorUrl"
+          if ($LASTEXITCODE -ne 0) { throw "Failed to download $editorUrl (exit $LASTEXITCODE)" }
+
+          & 7z x "$editorZip" "-o$godotDir" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "7z extraction of $editorZip failed (exit $LASTEXITCODE)" }
+
+          $godotBin = Get-ChildItem -Path $godotDir -Recurse -File -Filter "Godot_v*_mono_win64_console.exe" | Select-Object -First 1 -ExpandProperty FullName
+          if ([string]::IsNullOrWhiteSpace($godotBin)) {
+            $godotBin = Get-ChildItem -Path $godotDir -Recurse -File -Filter "Godot_v*_mono_win64.exe" | Select-Object -First 1 -ExpandProperty FullName
+          }
+          if ([string]::IsNullOrWhiteSpace($godotBin) -or -not (Test-Path -LiteralPath $godotBin)) {
+            throw "Failed to locate unpacked Godot Win64 Mono binary under $godotDir"
+          }
+          "GODOT_BIN=$godotBin" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          Write-Host "Resolved GODOT_BIN=$godotBin"
+
+          $tpzFile = Join-Path $env:RUNNER_TEMP "godot_mono_templates.tpz"
+          $tpzUrl = "https://github.com/godotengine/godot/releases/download/$godotTag/Godot_v${godotTag}_mono_export_templates.tpz"
+          Write-Host "Downloading Godot Mono export templates from $tpzUrl"
+          & curl.exe -fsSL --retry 3 -o "$tpzFile" "$tpzUrl"
+          if ($LASTEXITCODE -ne 0) { throw "Failed to download $tpzUrl (exit $LASTEXITCODE)" }
+
+          & 7z x "$tpzFile" "-o$tmpExtract" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "7z extraction of $tpzFile failed (exit $LASTEXITCODE)" }
+
+          $unpackedTemplatesDir = Join-Path $tmpExtract "templates"
+          if (-not (Test-Path -LiteralPath $unpackedTemplatesDir)) {
+            throw "Expected templates/ folder missing inside $tpzFile"
+          }
+          Copy-Item -Path (Join-Path $unpackedTemplatesDir "*") -Destination $templateDir -Recurse -Force
+          Remove-Item -LiteralPath $editorZip, $tpzFile, $tmpExtract -Recurse -Force
+
+      - name: Build and package portable Windows x64 and Linux x64 releases
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python helpers/release/package_release.py --godot-bin "$env:GODOT_BIN"
+          if ($LASTEXITCODE -ne 0) { throw "package_release.py failed with exit code $LASTEXITCODE" }
+          $winZips = @(Get-ChildItem -Path "bin/release/BodyFPS_v*_win-x64.zip" -ErrorAction SilentlyContinue)
+          if ($winZips.Count -eq 0) {
+            throw "Expected compiled Windows x64 release archive (BodyFPS_v*_win-x64.zip) missing in bin/release/!"
+          }
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag_name }}
+          name: BodyFPS ${{ steps.meta.outputs.tag_name }}
+          generate_release_notes: true
+          files: |
+            bin/release/BodyFPS_v*_win-x64.zip
+            bin/release/BodyFPS_v*_linux-x64.tar.gz
+            bin/release/SHA256SUMS.txt

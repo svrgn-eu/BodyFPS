@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BodyFPS v1.0.0 — Full-Body First-Person Godot 4.7 C# Showcase</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span>BodyFPS</span>
+        <span class="brand-tag">v1.0.0+1000</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#goal">Demo Goal</a>
+        <a href="#gallery">Capabilities</a>
+        <a href="#architecture">Camera Rig</a>
+        <a href="#controls">Controls</a>
+        <a href="#docs">Docs</a>
+        <a href="https://github.com/svrgn-eu/BodyFPS">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Unclipped Full-Body First-Person Perspective in Godot 4.7 &amp; .NET 10</h1>
+          <p class="hero-lead">
+            Instead of floating disembodied viewmodel arms or an invisible player capsule,
+            <strong>BodyFPS</strong> places the camera at anatomical eye level on a continuous 51-bone humanoid rig—letting
+            you look down <code>-85°</code> at your own chest, hands, legs, feet, and real-time
+            <code>ShadowsOnly</code> head-and-body ground shadow with zero near-plane clipping.
+          </p>
+          <div class="meta-pills">
+            <span class="pill">Godot 4.7.2-stable-mono</span>
+            <span class="pill">.NET 10 C#</span>
+            <span class="pill">Zero 3D Textures (ADR-0001)</span>
+            <span class="pill">69 Headless MSTest Tests</span>
+            <span class="pill">MIT License</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/svrgn-eu/BodyFPS/releases/latest">Download Windows x64</a>
+            <a class="btn" href="https://github.com/svrgn-eu/BodyFPS/releases/latest">Download Linux x64</a>
+            <a class="btn" href="https://github.com/svrgn-eu/BodyFPS">View Source on GitHub</a>
+          </div>
+          <p class="wasm-note">
+            Note: In-browser WebAssembly export is not supported by Godot <code>4.7.2-stable-mono</code>
+            (<code>.NET 10</code> C#). Use the portable Windows/Linux desktop builds or build from source.
+          </p>
+        </div>
+
+        <div class="media-frame">
+          <img src="media/showcase_hero_loop.webp" alt="BodyFPS 1280x720 animated showcase loop demonstrating downward body view, floor shadows, crouch lintel, and 3D character turntable" width="1280" height="720" />
+          <p class="media-caption">
+            1280x720 showcase reel: horizon framing, -80° downward stride, full-body shadow grounding, 1.30 m crouch lintel, and 3D character turntable.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="goal" class="section">
+      <div class="container">
+        <h2>What This Demo Sets Out to Achieve</h2>
+        <p class="section-intro">
+          Traditional first-person controllers fake embodiment with detached viewmodel hands—leaving empty air where your torso and legs should be—because mounting a lens inside a 3D head clips through the skull, collar, and walls. This demo solves full-body first-person presence from first principles inside an intentionally untextured architectural blockout room:
+        </p>
+
+        <div class="goals-grid">
+          <article class="card goal-card">
+            <h3>1. Structural Zero-Clip Embodiment</h3>
+            <p>A watertight Blender 5.3 neck-collar split renders <code>HeadMesh</code> with <code>ShadowsOnly</code> while advancing <code>CameraPivot</code> (<code>Near = 0.04 m</code>) inside a <code>0.30 m</code> capsule—eliminating head, chest, and wall clipping while casting a complete head-and-body ground shadow.</p>
+          </article>
+
+          <article class="card goal-card">
+            <h3>2. Synchronized Stance &amp; Gait Physics</h3>
+            <p>Directional walking (<code>4.0 m/s</code>), pure-forward sprinting (<code>6.5 m/s</code>, <code>80° -&gt; 84°</code> FOV), dynamic crouching under a <code>1.30 m</code> lintel with <code>ShapeCast3D</code> headroom locking, and jumping (<code>4.2 m/s</code>) drive 9 clearance-verified skeletal animations.</p>
+          </article>
+
+          <article class="card goal-card">
+            <h3>3. Live Multi-Model Stature Switching</h3>
+            <p><code>ScrCharacterSelect</code> previews <code>Female (1.70 m)</code> and <code>Male (1.85 m)</code> rigs on an isolated <code>OwnWorld3D</code> 360° turntable at true comparative scale, validating ceiling clearance before snapping eye level and capsule geometry on the exact same frame.</p>
+          </article>
+
+          <article class="card goal-card">
+            <h3>4. Headless-Testable Pure C# Core</h3>
+            <p>All kinematics, catalog indexing, settings clamping, and <code>F1</code>/<code>F3</code> telemetry formatters reside in zero-Godot <code>Scripts.Core</code> classes verified in under a second by <code>69</code> <code>MSTest</code> unit tests alongside a 4-tier Blender + Godot E2E suite.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="container">
+        <h2>Capability Breakdown</h2>
+        <p class="section-intro">
+          Every visual proof below is captured deterministically from the Godot <code>4.7.2</code> Forward+ showcase scene (<code>Lvl01Showcase.tscn</code>) using strictly untextured matte clay materials.
+        </p>
+
+        <div class="gallery-grid">
+          <article class="card shot-card">
+            <img src="media/shot_01_downward_fullbody.png" alt="Downward -75 degree first-person view showing torso, arms, hands, legs, and feet" width="1280" height="720" />
+            <h3>1. Downward Full-Body Framing (-75°)</h3>
+            <p><code>CameraPivot</code> clears the chest and collar at <code>Near = 0.04 m</code> inside a <code>0.30 m</code> capsule, keeping 5-finger hands, legs, and feet visible without near-plane clipping.</p>
+          </article>
+
+          <article class="card shot-card">
+            <img src="media/shot_02_shadow_grounding.png" alt="DirectionalLight3D floor shadow including head and shoulders cast by ShadowsOnly HeadMesh" width="1280" height="720" />
+            <h3>2. Real-Time ShadowsOnly Grounding</h3>
+            <p><code>HeadMesh</code> uses <code>ShadowCastingSetting.ShadowsOnly</code> so the first-person lens never clips the skull while casting a complete head-and-body silhouette onto the floor.</p>
+          </article>
+
+          <article class="card shot-card">
+            <img src="media/shot_03_crouch_and_sprint.png" alt="Crouching beneath the 1.30 m lintel and pure-forward sprinting at 84 degree FOV" width="1280" height="720" />
+            <h3>3. Stance Clearance &amp; Pure-Forward Sprint</h3>
+            <p>Crouching lowers eye and capsule height to clear the <code>1.30 m</code> lintel with overhead <code>ShapeCast3D</code> locking; pure-forward sprinting widens FOV from <code>80°</code> to <code>84°</code> at <code>6.5 m/s</code>.</p>
+          </article>
+
+          <article class="card shot-card">
+            <img src="media/shot_04_character_preview_and_telemetry.png" alt="ScrCharacterSelect 360 degree OwnWorld3D turntable preview and F3 live technical telemetry" width="1280" height="720" />
+            <h3>4. Live 3D Turntable &amp; F3 Telemetry</h3>
+            <p><code>ScrCharacterSelect</code> renders <code>Female (1.70 m)</code> and <code>Male (1.85 m)</code> rigs at true relative metric scale in an isolated <code>OwnWorld3D</code> stage alongside <code>F3</code> live telemetry.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="container">
+        <h2>Camera Clearance &amp; Pure C# Architecture</h2>
+        <p class="section-intro">
+          Simulation kinematics, character catalog math, settings sanitization, and overlay state live in pure C# (<code>Scripts.Core</code>, zero <code>Godot</code> dependency) for fast headless <code>MSTest</code> verification.
+        </p>
+
+        <div class="arch-grid">
+          <div class="card diagram-card">
+            <svg viewBox="0 0 640 340" role="img" aria-label="Side-view schematic of EntPlayer CapsuleShape3D, CameraPivot Near Plane, and HeadMesh ShadowsOnly clearance">
+              <rect x="0" y="0" width="640" height="340" fill="#2a3039" rx="6" />
+              <!-- Floor -->
+              <line x1="30" y1="300" x2="610" y2="300" stroke="#8b949e" stroke-width="2" />
+              <text x="40" y="322" fill="#8b949e" font-size="13" font-family="sans-serif">Floor Y = 0.00 m (Soles Grounded)</text>
+
+              <!-- Capsule boundary -->
+              <rect x="170" y="55" width="120" height="245" rx="60" fill="none" stroke="#4d9de0" stroke-width="2" stroke-dasharray="6 4" />
+              <text x="155" y="42" fill="#4d9de0" font-size="13" font-family="sans-serif">Capsule R = 0.30 m (H = 1.70 / 1.85 m)</text>
+
+              <!-- Body silhouette -->
+              <rect x="208" y="106" width="44" height="96" rx="8" fill="#b8b3b0" />
+              <rect x="214" y="202" width="14" height="98" rx="4" fill="#b8b3b0" />
+              <rect x="234" y="202" width="14" height="98" rx="4" fill="#b8b3b0" />
+              <!-- Head ShadowsOnly -->
+              <circle cx="230" cy="82" r="21" fill="none" stroke="#e6edf3" stroke-width="2" stroke-dasharray="4 3" />
+              <text x="42" y="87" fill="#e6edf3" font-size="12" font-family="sans-serif">HeadMesh: ShadowsOnly</text>
+
+              <!-- CameraPivot & Frustum -->
+              <circle cx="256" cy="90" r="5" fill="#4d9de0" />
+              <polygon points="256,90 420,40 420,255" fill="rgba(77,157,224,0.16)" stroke="#4d9de0" stroke-width="1.5" />
+              <line x1="274" y1="78" x2="274" y2="112" stroke="#e6edf3" stroke-width="2" />
+              <text x="295" y="75" fill="#e6edf3" font-size="12" font-family="sans-serif">CameraPivot (Eye Y = 1.57 / 1.72 m)</text>
+              <text x="295" y="94" fill="#8b949e" font-size="12" font-family="sans-serif">Z = -0.10..-0.14 m | Near = 0.04 m | 0.12..0.16 m Margin</text>
+              <text x="305" y="195" fill="#4d9de0" font-size="12" font-family="sans-serif">Pitch [-85°, +85°] Unclipped Body View</text>
+
+              <!-- Wall -->
+              <rect x="445" y="55" width="22" height="245" fill="#454c57" stroke="#8b949e" stroke-width="1" />
+              <text x="480" y="175" fill="#e6edf3" font-size="12" font-family="sans-serif">StaticBody3D Wall</text>
+              <text x="480" y="194" fill="#8b949e" font-size="12" font-family="sans-serif">No Near-Plane Clipping</text>
+            </svg>
+          </div>
+
+          <ul class="spec-list">
+            <li class="spec-item">
+              <strong>Pure C# Domain (<code>Scripts.Core</code> — 12 Modules)</strong>
+              <span><code>FirstPersonKinematics</code>, <code>CharacterCatalog</code>, <code>CharacterSelectionState</code>, <code>CrosshairLayout</code>, <code>PauseMenuState</code>, <code>PlayerSettingsModel</code>, and <code>ShowcaseOverlayState</code> run headlessly without Godot runtime bindings.</span>
+            </li>
+            <li class="spec-item">
+              <strong>DI Service Layer (<code>Core.Services</code> — 6 Contracts)</strong>
+              <span><code>ISettingsService</code>, <code>IFeatureService</code>, <code>ICharacterSelectionService</code> (with pre-mutation clearance validation), <code>IPauseService</code>, <code>IGameVersionService</code>, and thread-safe <code>log4net</code> logging.</span>
+            </li>
+            <li class="spec-item">
+              <strong>Zero 3D Textures (<code>ADR-0001</code> &amp; <code>ADR-0002</code>)</strong>
+              <span>All 3D surfaces use untextured matte <code>StandardMaterial3D</code> swatches; UI styling lives exclusively in <code>Default.tres</code>, with <code>IcnCrosshair.png</code> (<code>32x32</code>) as the sole runtime image.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="controls" class="section">
+      <div class="container">
+        <h2>Controls &amp; Runtime Tools</h2>
+        <p class="section-intro">
+          Desktop ergonomics include configurable mouse sensitivity (<code>0.20x–3.00x</code>), Y-axis inversion, <code>F11</code> fullscreen toggle, focus-loss auto-pause, and position reset to <code>(0.0, 0.0, 3.5)</code> inside the Pause Menu.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Action</th>
+                <th>Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>W A S D</code> / Arrows</td>
+                <td>Walk / Strafe</td>
+                <td><code>4.0 m/s</code> grounded movement with directional clips (<code>Walk</code>, <code>WalkBack</code>, <code>StrafeLeft/Right</code>)</td>
+              </tr>
+              <tr>
+                <td><code>Shift</code> + <code>W</code></td>
+                <td>Sprint</td>
+                <td><code>6.5 m/s</code> pure-forward <code>Run</code> cycle with smooth <code>80° -&gt; 84°</code> FOV widen</td>
+              </tr>
+              <tr>
+                <td><code>Ctrl</code> / <code>C</code></td>
+                <td>Crouch</td>
+                <td><code>2.0 m/s</code> low-profile stance clearing the <code>1.30 m</code> lintel with overhead clearance lock</td>
+              </tr>
+              <tr>
+                <td><code>Space</code></td>
+                <td>Jump</td>
+                <td><code>4.2 m/s</code> vertical takeoff conserving sprint horizontal momentum</td>
+              </tr>
+              <tr>
+                <td><code>Escape</code></td>
+                <td>Pause &amp; Character Select</td>
+                <td>Opens Pause Menu (and <code>ScrCharacterSelect</code> live 3D turntable); auto-opens on <code>Alt-Tab</code></td>
+              </tr>
+              <tr>
+                <td><code>F1</code> / <code>F3</code> / <code>F11</code></td>
+                <td>Showcase HUD &amp; Display</td>
+                <td>Toggle Controls Guide (<code>F1</code>), Live Technical Telemetry (<code>F3</code>), or Fullscreen (<code>F11</code> / <code>Alt+Enter</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="docs" class="section">
+      <div class="container">
+        <h2>Architecture &amp; Verification Docs</h2>
+        <p class="section-intro">
+          Explore the complete 13-part architecture reference (<code>doc/10</code>–<code>doc/93</code>), ADRs, implemented specifications, post-<code>v1.0.0</code> roadmap, and automated verification suite in the repository.
+        </p>
+
+        <div class="docs-grid">
+          <div class="card doc-card">
+            <h3>Core Design &amp; ADRs</h3>
+            <p>Numbered engineering blueprints (<code>10</code>–<code>93</code>, including dual-host release sync) and Architecture Decision Records.</p>
+            <a href="https://github.com/svrgn-eu/BodyFPS/tree/main/doc">Browse doc/ on GitHub</a>
+          </div>
+          <div class="card doc-card">
+            <h3>Implemented v1.0.0 Specs</h3>
+            <p>Ten verified specifications covering full-body kinematics, sprinting, 3D character selection preview, and showcase readiness.</p>
+            <a href="https://github.com/svrgn-eu/BodyFPS/tree/main/doc/features/implemented">View Implemented Specs</a>
+          </div>
+          <div class="card doc-card">
+            <h3>Future Roadmap (v1.1+)</h3>
+            <p>Six staged architecture specs for held weapons, procedural hand IK, corner 3D portrait HUD, and embodied lean/mantle actions.</p>
+            <a href="https://github.com/svrgn-eu/BodyFPS/tree/main/doc/features/FuturePotential">Explore FuturePotential</a>
+          </div>
+          <div class="card doc-card">
+            <h3>Contributing &amp; Notices</h3>
+            <p>MIT source license, Eliber <code>CC-BY 3.0</code> base mesh attribution, and C# coding standards.</p>
+            <a href="https://github.com/svrgn-eu/BodyFPS/blob/main/THIRD_PARTY_NOTICES.md">Read Third-Party Notices</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>BodyFPS v1.0.0 — MIT License • Godot 4.7.2-stable-mono • .NET 10</span>
+      <span><a href="https://github.com/svrgn-eu/BodyFPS">GitHub</a> • <a href="https://github.com/svrgn-eu/BodyFPS/releases/latest">Releases</a></span>
+    </div>
+  </footer>
+</body>
+</html>
